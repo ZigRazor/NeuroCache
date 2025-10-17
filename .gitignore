@@ -39,3 +39,10 @@
 
 # debug information files
 *.dwo
+
+
+#Ignore vscode AI rules
+.github/instructions/codacy.instructions.md
+
+#Ignore CMake build files
+build/
