@@ -8,7 +8,7 @@ namespace NeuroCache
     class LearningRate
     {
     public:
-        LearningRate(double rate = 1.0) : rate_(rate) {}
+        explicit LearningRate(double rate = 1.0) : rate_(rate) {}
         virtual ~LearningRate() = default;
         virtual double get() const { return rate_.load(); }
         virtual void update() = 0;

@@ -2,6 +2,7 @@
 #include <unordered_map>
 #include <memory>
 #include <optional>
+#include <limits>
 #include "EvictionPolicy.hpp"
 #include "CacheEntry.hpp"
 
@@ -13,10 +14,7 @@ namespace NeuroCache
     {
     public:
         using Entry = CacheEntry<Key, Value>;
-        EvictionEngine() = default;
-
-        // Choose the key to evict from the map, using the supplied policy
-        std::optional<Key> chooseVictim(const std::unordered_map<Key, std::shared_ptr<Entry>> &map,
+        std::optional<Key> chooseVictim(const std::unordered_map<Key, Entry *> &map,
                                         const EvictionPolicy<Key, Value> &policy) const
         {
             if (map.empty())
